@@ -9,6 +9,21 @@ Foundry-based fork tests for studying Uniswap V3 mechanics — minting concentra
 - Mints a concentrated liquidity position via `NonfungiblePositionManager`
 - Verifies the position was created successfully
 
+## Tech stack
+
+Solidity 0.8, Foundry (Forge, mainnet fork tests), Uniswap V3 (core pool and periphery position manager), GitHub Actions CI
+
+## Architecture
+
+```text
+V3MintTest (mainnet fork) ──▶ USDC/WETH 0.05% pool: slot0() ──▶ current price and tick
+        │
+        ▼
+NonfungiblePositionManager.mint ──▶ position NFT with concentrated liquidity around that tick
+```
+
+There is no deployed contract: the test calls Uniswap's mainnet contracts directly on a local fork.
+
 ## Setup
 
 1. Clone the repo
